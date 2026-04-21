@@ -1,6 +1,6 @@
 # 🚽 ¿Está ocupado el baño?
 
-PWA móvil con indicador en tiempo real del estado del baño compartido para ~20 personas.
+PWA móvil con salas independientes, perfiles con foto, reacciones en vivo, ranking semanal y alarma sonora.
 
 ---
 
@@ -11,14 +11,15 @@ PWA móvil con indicador en tiempo real del estado del baño compartido para ~20
 1. Ve a [supabase.com](https://supabase.com) y crea un proyecto gratuito.
 2. Espera a que el proyecto esté activo (~1 min).
 
-### 2 — Crea la tabla con este SQL
+### 2 — Ejecuta todo el SQL de una vez
 
 Ve a **SQL Editor** en el panel de Supabase y ejecuta:
 
 ```sql
--- Tabla de estado del baño (una sola fila)
+-- ── Estado del baño (una fila por sala) ──────────────────────
 CREATE TABLE public.bathroom_status (
-    id                   INTEGER PRIMARY KEY,
+    id                   BIGSERIAL    PRIMARY KEY,
+    sala                 TEXT         NOT NULL DEFAULT 'default',
     is_occupied          BOOLEAN      NOT NULL DEFAULT FALSE,
     mode                 TEXT,
     ends_at              TIMESTAMPTZ,
@@ -26,8 +27,39 @@ CREATE TABLE public.bathroom_status (
     occupied_by_session  TEXT,
     updated_at           TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+ALTER TABLE public.bathroom_status ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "publico" ON public.bathroom_status FOR ALL USING (true) WITH CHECK (true);
+ALTER PUBLICATION supabase_realtime ADD TABLE public.bathroom_status;
 
--- Fila única
+-- ── Usuarios (apodo + foto por sala) ─────────────────────────
+CREATE TABLE public.usuarios (
+    device_id    TEXT         PRIMARY KEY,
+    sala         TEXT         NOT NULL DEFAULT 'default',
+    apodo        TEXT         NOT NULL,
+    foto_base64  TEXT,
+    last_seen    TIMESTAMPTZ  DEFAULT NOW()
+);
+ALTER TABLE public.usuarios ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "publico" ON public.usuarios FOR ALL USING (true) WITH CHECK (true);
+ALTER PUBLICATION supabase_realtime ADD TABLE public.usuarios;
+
+-- ── Historial de usos (para conteo diario y ranking) ─────────
+CREATE TABLE public.bathroom_history (
+    id               BIGSERIAL    PRIMARY KEY,
+    sala             TEXT         NOT NULL DEFAULT 'default',
+    mode             TEXT,
+    used_by_device   TEXT,
+    used_by_name     TEXT,
+    duration_seconds INTEGER,
+    occupied_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX ON bathroom_history (sala, occupied_at);
+ALTER TABLE public.bathroom_history ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "publico" ON public.bathroom_history FOR ALL USING (true) WITH CHECK (true);
+ALTER PUBLICATION supabase_realtime ADD TABLE bathroom_history;
+
+-- ── Fila inicial para la sala "default" ──────────────────────
+-- (la app crea nuevas filas automáticamente para cada sala nueva)
 INSERT INTO public.bathroom_status (id, is_occupied)
 VALUES (1, FALSE);
 

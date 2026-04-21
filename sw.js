@@ -3,7 +3,7 @@
 //  Caché offline + alarma de notificación
 // ════════════════════════════════════════════════════════════
 
-const CACHE_NAME = 'bano-v1';
+const CACHE_NAME = 'bano-v2';
 const CACHE_URLS = [
     '/',
     '/index.html',
@@ -72,9 +72,10 @@ self.addEventListener('message', event => {
             alarmTimeout = null;
 
             const modeNames = {
-                shower:    '🚿 Ducha rápida',
-                normal:    '💩 Intestino normal',
-                emergency: '🔥💩 Emergencia digestiva',
+                shower:       '🚿 Ducha rápida',
+                normal:       '💩 Intestino normal',
+                intermediate: '😰💩 Intestino intermedio',
+                emergency:    '🔥💩☠️ Diablos, tienes problemas',
             };
 
             self.registration.showNotification('¡Baño libre! 🚽', {
