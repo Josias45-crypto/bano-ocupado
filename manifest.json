@@ -1,0 +1,34 @@
+{
+    "name": "¿Está ocupado el baño?",
+    "short_name": "Baño Libre",
+    "description": "Indicador en tiempo real del baño compartido para ~20 personas",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#22c55e",
+    "theme_color": "#22c55e",
+    "lang": "es",
+    "categories": ["utilities"],
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

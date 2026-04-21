@@ -1,0 +1,10 @@
+# Credenciales reales (copia config.example.js → config.js y pon tus datos)
+# config.js
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

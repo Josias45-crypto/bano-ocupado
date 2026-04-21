@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generar íconos PWA</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; background: #f0fdf4; }
+        h1 { color: #166534; margin-bottom: 16px; }
+        p  { color: #555; margin-bottom: 20px; }
+        button {
+            background: #22c55e; color: #fff; border: none;
+            padding: 12px 24px; border-radius: 8px; font-size: 15px;
+            cursor: pointer; margin-right: 12px; margin-bottom: 12px;
+        }
+        button:hover { background: #16a34a; }
+        canvas { display: none; }
+        .note { color: #888; font-size: 13px; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <h1>🚽 Generador de íconos PWA</h1>
+    <p>Haz clic en cada botón para descargar el ícono correspondiente. Guárdalos en la carpeta <code>icons/</code>.</p>
+    <button onclick="generate(192)">Descargar icon-192.png</button>
+    <button onclick="generate(512)">Descargar icon-512.png</button>
+    <canvas id="c"></canvas>
+    <p class="note">Los íconos PNG son necesarios para la instalación en Android antiguo y algunos navegadores.<br>El SVG funciona en Chrome/Edge/Firefox modernos.</p>
+
+    <script>
+        function generate(size) {
+            const canvas = document.getElementById('c');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Fondo verde redondeado
+            const r = size * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(size - r, 0);
+            ctx.quadraticCurveTo(size, 0, size, r);
+            ctx.lineTo(size, size - r);
+            ctx.quadraticCurveTo(size, size, size - r, size);
+            ctx.lineTo(r, size);
+            ctx.quadraticCurveTo(0, size, 0, size - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+            ctx.fillStyle = '#22c55e';
+            ctx.fill();
+
+            // Emoji del inodoro
+            ctx.font = `${size * 0.6}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🚽', size / 2, size / 2 + size * 0.03);
+
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = `icon-${size}.png`;
+            a.click();
+        }
+    </script>
+</body>
+</html>

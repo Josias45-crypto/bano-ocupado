@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta id="meta-theme" name="theme-color" content="#22c55e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Baño 🚽">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon.svg">
+    <link rel="icon" href="/icons/icon.svg">
+    <link rel="stylesheet" href="/style.css">
+    <title>¿Está el baño libre? 🚽</title>
+</head>
+<body class="free">
+
+    <!-- ── Modal: Apodo ─────────────────────────────────── -->
+    <div id="modal-nickname" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-hero">🚽</div>
+            <h2>¡Bienvenido al baño<br>compartido!</h2>
+            <p>¿Cómo te llaman en la casa?</p>
+            <input
+                type="text"
+                id="input-nickname"
+                placeholder="Tu apodo..."
+                maxlength="20"
+                autocomplete="off"
+                autocapitalize="words"
+            >
+            <button id="btn-save-nickname" class="btn-primary">Entrar 🚽</button>
+        </div>
+    </div>
+
+    <!-- ── Modal: Elegir modo ────────────────────────────── -->
+    <div id="modal-mode" class="modal-overlay hidden">
+        <div class="modal-card mode-card">
+            <h2>¿Qué vas a hacer? 🤔</h2>
+            <div class="mode-grid">
+                <button class="mode-option" data-mode="shower" data-seconds="900">
+                    <span class="mode-icon">🚿</span>
+                    <span class="mode-info">
+                        <span class="mode-label">Ducha rápida</span>
+                        <span class="mode-time">15 min</span>
+                    </span>
+                </button>
+                <button class="mode-option" data-mode="normal" data-seconds="420">
+                    <span class="mode-icon">💩</span>
+                    <span class="mode-info">
+                        <span class="mode-label">Intestino normal</span>
+                        <span class="mode-time">7 min</span>
+                    </span>
+                </button>
+                <button class="mode-option" data-mode="intermediate" data-seconds="600">
+                    <span class="mode-icon">😰💩</span>
+                    <span class="mode-info">
+                        <span class="mode-label">Intestino intermedio</span>
+                        <span class="mode-time">10 min</span>
+                    </span>
+                </button>
+                <button class="mode-option" data-mode="emergency" data-seconds="900">
+                    <span class="mode-icon">🔥💩☠️</span>
+                    <span class="mode-info">
+                        <span class="mode-label">Diablos, tienes problemas</span>
+                        <span class="mode-time">15 min</span>
+                    </span>
+                </button>
+            </div>
+            <button id="btn-cancel-mode" class="btn-ghost">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- ── App Principal ─────────────────────────────────── -->
+    <div id="app">
+
+        <header>
+            <div id="user-chip">
+                <span id="user-name">👤 …</span>
+                <button id="btn-edit-name" title="Cambiar nombre">✏️</button>
+            </div>
+            <div id="conn-pill" class="conn-connecting">
+                <span class="conn-dot"></span>
+                <span id="conn-text">Conectando</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Botón central -->
+            <button id="main-btn" class="main-btn" aria-label="Estado del baño">
+                <span id="btn-emoji" class="btn-emoji">🟢</span>
+                <span id="btn-countdown" class="btn-countdown hidden">00:00</span>
+                <span id="btn-title" class="btn-title">LIBRE</span>
+                <span id="btn-sub" class="btn-sub">Toca para ocupar</span>
+            </button>
+
+            <!-- Info del ocupante -->
+            <div id="occupied-panel" class="occupied-panel hidden">
+                <span id="occupied-by">Ocupado por: …</span>
+            </div>
+
+            <!-- Controles del dueño -->
+            <div id="my-controls" class="my-controls hidden">
+                <button id="btn-free-now" class="btn-free">
+                    ✅ Ya terminé — Liberar
+                </button>
+            </div>
+        </main>
+
+        <!-- Error de configuración -->
+        <div id="config-error" class="config-error hidden">
+            ⚙️ Configura <code>config.js</code> con tus credenciales de Supabase.<br>
+            Consulta el <strong>README.md</strong> para instrucciones.
+        </div>
+
+        <!-- Banner de alarma -->
+        <div id="alarm-banner" class="alarm-banner">
+            🚽 ¡Ya terminó tu tiempo! <strong>¡Libera el baño!</strong>
+        </div>
+
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>
